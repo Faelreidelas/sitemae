@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regiane Wojcieskovski Menezes | Psicologia Clínica & Perícia Judicial</title>
+    <style>
+        /* --- PALETA DE CORES PREMIUM --- */
+        :root {
+            --primary-navy: #0b1d33;   
+            --accent-gold: #b89753;    
+            --gold-hover: #9a7d40;
+            --bg-cream: #f9f6f0;       
+            --bg-white: #ffffff;
+            --text-dark: #1a2530;      
+            --text-muted: #5a6573;
+            --border-gold: #decba4;
+            --whatsapp-color: #25d366; /* Verde de destaque para conversação rápida */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Arial', sans-serif; 
+            color: var(--text-dark);
+            background-color: var(--bg-cream);
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- BOTÕES E REQUISITOS DE CONTATO --- */
+        .btn-cta-main {
+            display: inline-block;
+            background-color: var(--whatsapp-color);
+            color: var(--bg-white);
+            padding: 14px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .btn-cta-main:hover {
+            background-color: #20ba5a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+        }
+
+        /* BOTÃO FLUTUANTE DE CONTATO DIRETO (Sempre visível no celular/PC) */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-contact:hover {
+            transform: scale(1.05);
+            background-color: #20ba5a;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-navy);
+            text-align: center;
+            margin-bottom: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 8px auto 0 auto;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* --- NAVBAR ULTRA COMPACTA --- */
+        header {
+            background-color: var(--primary-navy);
+            border-bottom: 2px solid var(--accent-gold);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 65px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: var(--bg-white);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-weight: normal;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            color: var(--bg-white);
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 22px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        /* --- SEÇÃO HERO --- */
+        .hero {
+            padding: 125px 0 60px 0;
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            color: #e2e8f0;
+        }
+
+        .hero-img img {
+            width: 100%;
+            border-radius: 4px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* --- ENFOQUE JURÍDICO / CARDS --- */
+        .foco-juridico {
+            padding: 50px 0;
+            background-color: var(--bg-white);
+        }
+
+        .juridico-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .juridico-card {
+            border: 1px solid var(--border-gold);
+            background-color: var(--bg-cream);
+            padding: 20px;
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+
+        .juridico-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-navy);
+        }
+
+        .juridico-card h3 {
+            font-size: 1.05rem;
+            color: var(--primary-navy);
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border-gold);
+            padding-bottom: 4px;
+        }
+
+        .juridico-card p {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        /* --- SEÇÃO DO CURRÍCULO TÉCNICO --- */
+        .curriculo-section {
+            padding: 50px 0;
+            background-color: var(--bg-cream);
+        }
+
+        .curriculo-grid {
+            display: grid;
+            grid-template-columns: 0.7fr 1.3fr;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .curriculo-img img {
+            width: 100%;
+            border-radius: 4px;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .curriculo-dados {
+            background-color: var(--bg-white);
+            padding: 25px;
+            border-radius: 4px;
+            border: 1px solid var(--border-gold);
+        }
+
+        .curriculo-block {
+            margin-bottom: 20px;
+        }
+
+        .curriculo-block h3 {
+            font-size: 1.1rem;
+            color: var(--primary-navy);
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 3px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .curriculo-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 15px;
+        }
+
+        .curriculo-list li {
+            font-size: 0.85rem;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .curriculo-list li::before {
+            content: "✓";
+            color: var(--accent-gold);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- ESCOPO DE ATUAÇÃO E PRODUÇÃO --- */
+        .escopo-producao {
+            padding: 50px 0;
+            background-color: var(--bg-white);
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .split-box {
+            background-color: var(--bg-cream);
+            padding: 20px;
+            border-radius: 4px;
+            border-top: 3px solid var(--primary-navy);
+        }
+
+        .split-box h3 {
+            color: var(--primary-navy);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .split-box p {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        /* --- SEÇÃO DE FECHAMENTO GALA --- */
+        .gala-footer-section {
+            padding: 60px 0 0 0;
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .gala-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 30px;
+            align-items: flex-end;
+        }
+
+        .gala-img img {
+            width: 100%;
+            display: block;
+        }
+
+        .gala-text {
+            padding-bottom: 50px;
+        }
+
+        .gala-text h2 {
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .gala-text p {
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: #050d17;
+            color: #a0aec0;
+            padding: 25px 0;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(222, 203, 164, 0.2);
+            text-align: center;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero-grid, .curriculo-grid, .split-grid, .gala-grid {
+                grid-template-columns: 1fr;
+            }
+            .curriculo-list {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .floating-contact {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BOTÃO FLUTUANTE PERMANENTE -->
+    <a href="https://wa.me/5547999847471" class="floating-contact" target="_blank">
+        💬 Falar com a Psicóloga
+    </a>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                Regiane Wojcieskovski Menezes
+                <span>Psicologia Clínica & Perícia Judicial</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span><span></span><span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#atuacao" class="nav-link">Serviços</a></li>
+                <li><a href="#perfil" class="nav-link">Qualificações</a></li>
+                <li><a href="#escopo" class="nav-link">Direito & Perícia</a></li>
+                <li><a href="https://wa.me/5547999847471" class="btn-secondary" target="_blank">Contato Direto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- DOBRA 1: HERO (Destaque imediato e Chamada em Verde de Alta Conversão) -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>Psicologia Clínica e Perícia Judicial</h1>
+                    <p>Entre a <strong>sensibilidade humana</strong> e o <strong>rigor técnico</strong>, uma atuação estritamente comprometida com a verdade psicológica e o suporte analítico especializado ao contexto judicial.</p>
+                    <a href="https://wa.me/5547999847471" class="btn-cta-main" target="_blank">🟢 Falar no WhatsApp Profissional</a>
+                </div>
+                <div class="hero-img">
+                    <img src="pericia.png" alt="Regiane Wojcieskovski Menezes - Perícia Judicial">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 2: SERVIÇOS -->
+    <section class="foco-juridico" id="atuacao">
+        <div class="container">
+            <h2 class="section-title">Serviços Especializados em Psicologia Jurídica</h2>
+            <p class="section-subtitle">Subsídios técnicos de alta performance para decisões judiciais e defesas instruídas.</p>
+            <div class="juridico-grid">
+                <div class="juridico-card">
+                    <h3>Assistência Técnica</h3>
+                    <p>Acompanhamento de perícias oficiais e formulação de diretrizes estratégicas para o patrono da causa.</p>
+                </div>
+                <div class="juridico-card">
+                    <h3>Laudos & Pareceres</h3>
+                    <p>Elaboração de peças técnicas minuciosas com absoluto rigor científico e metodológico.</p>
+                </div>
+                <div class="juridico-card">
+                    <h3>Quesitos Técnicos</h3>
+                    <p>Elaboração de perguntas cirúrgicas e direcionadas para balizar o perito do juiz.</p>
+                </div>
+                <div class="juridico-card">
+                    <h3>Dano Psicológico</h3>
+                    <p>Avaliação técnica precisa para mensurar prejuízos e sequelas em foro cível ou de família.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 3: QUALIFICAÇÕES -->
+    <section class="curriculo-section" id="perfil">
+        <div class="container">
+            <h2 class="section-title">Formação & Qualificação Técnica</h2>
+            <p class="section-subtitle">Currículo interdisciplinar focado em converter complexidade comportamental em clareza probatória.</p>
+            <div class="curriculo-grid">
+                <div class="curriculo-img">
+                    <img src="imagem site.png" alt="Formação Acadêmica Regiane">
+                </div>
+                <div class="curriculo-dados">
+                    <div class="curriculo-block">
+                        <h3>Graduações Acadêmicas</h3>
+                        <ul class="curriculo-list">
+                            <li>Bacharelado em Psicologia (UDF — Brasília/DF).</li>
+                            <li>Bacharelado em Administração de Empresas (UNIVILLE/SC).</li>
+                        </ul>
+                    </div>
+                    <div class="curriculo-block">
+                        <h3>Pós-Graduações Lato Sensu</h3>
+                        <ul class="curriculo-list">
+                            <li>Perícia Judicial & Psicologia Jurídica (Faculdade Focus).</li>
+                            <li>Gestão de Pessoas (FACEL — 420h).</li>
+                            <li>Gestão Comercial, Marketing e Vendas (FACEL).</li>
+                        </ul>
+                    </div>
+                    <div class="curriculo-block">
+                        <h3>Aperfeiçoamento focado em Litígios</h3>
+                        <ul class="curriculo-list">
+                            <li>Conciliação e Mediação Extrajudicial (Centro de Mediadores do DF).</li>
+                            <li>Beabá da Perícia Psicológica (Vinculare Cursos).</li>
+                            <li>Terapia de Relacionamentos (Método Cristiane Shumann).</li>
+                        </ul>
+                    </div>
+                    <div class="curriculo-block">
+                        <h3>Experiência Profissional Concomitante</h3>
+                        <ul class="curriculo-list">
+                            <li>Psicóloga Clínica na Vila Clínicas — Saúde Familiar.</li>
+                            <li>Psicóloga Social no Projeto Realizando Sonhos.</li>
+                            <li>Vasta expertise na área bancária com foco em mediação de conflitos e análise comportamental.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 4: ESCOPO E PRODUÇÃO -->
+    <section class="escopo-producao" id="escopo">
+        <div class="container">
+            <div class="split-grid">
+                <div class="split-box">
+                    <h3>Área de Atuação como Perita</h3>
+                    <p>• Perícias em Varas de Família, Infância e Juventude.</p>
+                    <p>• Demandas de Guarda, Convivência e Alienação Parental.</p>
+                    <p>• Avaliações Periciais de Capacidade Civil.</p>
+                    <p>• Análise técnica e mapeamento de vínculos familiares.</p>
+                </div>
+                <div class="split-box">
+                    <h3>Destaque e Produção Acadêmica</h3>
+                    <p>Coautora de capítulo na obra coletiva nacional <strong>"Mediação, Processo e Justiça: Estudos em Homenagem ao Professor Adriano Moura da Fonseca Pinto"</strong>. Contribuição ativa para a ciência jurídica no mapeamento dos aspectos humanos nos métodos consensuais de resolução de conflitos.</p>
+                    <p style="margin-top: 10px;"><strong>Lattes:</strong> 0916010840288195</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 5: FECHAMENTO PREMIUM -->
+    <section class="gala-footer-section">
+        <div class="container">
+            <div class="gala-grid">
+                <div class="gala-img">
+                    <img src="site 3.png" alt="Regiane Wojcieskovski Menezes - Formatura e Propósito">
+                </div>
+                <div class="gala-text">
+                    <h2>"A transformação dos relacionamentos começa quando nos permitimos compreender a nós mesmos."</h2>
+                    <p>Disponível para nomeações judiciais, elaboração de pareceres críticos e assistência em causas de Direito de Família e Sucessões em todo o país. Clique abaixo para iniciar o alinhamento técnico do seu caso de forma ágil.</p>
+                    <p>📍 Brasília/DF | 📞 (47) 99984-7471 | ✉ regianewoj@gmail.com</p>
+                    <a href="https://wa.me/5547999847471" class="btn-cta-main" target="_blank">💬 Iniciar Atendimento Agora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Regiane Wojcieskovski Menezes. Todos os direitos reservados. Foco em Família • Relacionamentos • Reconexão.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- ESTRUTURA PARA AMPLIAR AS IMAGENS (MODAL LIGHTBOX) -->
+    <div id="image-modal" style="display: none; position: fixed; z-index: 10000; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(11, 29, 51, 0.95); align-items: center; justify-content: center; cursor: zoom-out;">
+        <span style="position: absolute; top: 20px; right: 30px; color: #b89753; font-size: 40px; font-weight: bold; cursor: pointer;">&times;</span>
+        <img id="modal-img" src="" alt="Imagem Ampliada" style="max-width: 90%; max-height: 90%; border: 2px solid #b89753; border-radius: 4px; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+    </div>
+    
+</body>
+</html>
